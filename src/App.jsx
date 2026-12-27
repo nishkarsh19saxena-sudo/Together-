@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Bell, Heart, LogOut, Copy, Link2 } from "lucide-react";
 import { supabase } from "./lib/supabase";
-import { enablePush } from "./lib/firebase";
+import { enablePush, listenForMessages } from "./lib/firebase";
+
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -66,6 +67,17 @@ export default function App() {
       .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [partner?.id]);
+  useEffect(() => {
+  let unsubscribe;
+
+  listenForMessages().then((cleanup) => {
+    unsubscribe = cleanup;
+  });
+
+  return () => {
+    unsubscribe?.();
+  };
+}, []);
 
   async function loadEverything() {
     const uid = session.user.id;
