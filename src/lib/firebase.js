@@ -1,9 +1,14 @@
 
 import { initializeApp } from "firebase/app";
-import { getMessaging, getToken, isSupported } from "firebase/messaging";
+import {
+  getMessaging,
+  getToken,
+  isSupported,
+  onMessage
+} from "firebase/messaging";
 
 const config = {
-    apiKey: "AIzaSyCXwTJsYtRJlSTmiVxxD4GDtoAYYVVuh2A",
+     apiKey: "AIzaSyCXwTJsYtRJlSTmiVxxD4GDtoAYYVVuh2A",
   authDomain: "together-fb13d.firebaseapp.com",
   projectId: "together-fb13d",
   messagingSenderId: "243278037899",
@@ -47,3 +52,25 @@ export async function enablePush() {
 
   return token;
 }
+
+export async function listenForMessages() {
+  if (!(await isSupported())) return;
+
+  const messaging = getMessaging(app);
+
+  return onMessage(messaging, (payload) => {
+    const title = payload.notification?.title || "Together";
+    const body =
+      payload.notification?.body || "Your partner is available now.";
+
+    if (Notification.permission === "granted") {
+      new Notification(title, {
+        body,
+        icon: `${import.meta.env.BASE_URL}icon.svg`
+      });
+    }
+  });
+}
+
+
+
