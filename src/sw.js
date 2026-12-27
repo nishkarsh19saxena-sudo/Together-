@@ -5,7 +5,11 @@ import { getMessaging, onBackgroundMessage } from "firebase/messaging/sw";
 precacheAndRoute(self.__WB_MANIFEST);
 
 const firebaseConfig = {
-  // Yahan firebase.js wala same config object paste karo
+  apiKey: "AIzaSyCXwTJsYtRJlSTmiVxxD4GDtoAYYVVuh2A",
+  authDomain: "together-fb13d.firebaseapp.com",
+  projectId: "together-fb13d",
+  messagingSenderId: "243278037899",
+  appId: "1:243278037899:web:c1d1f721790f9eafae258e"
 };
 
 const app = initializeApp(firebaseConfig);
