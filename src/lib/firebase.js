@@ -58,7 +58,7 @@ export async function listenForMessages() {
 
   const messaging = getMessaging(app);
 
-  return onMessage(messaging, (payload) => {
+  return onMessage(messaging, async (payload) => {
     const title = payload.notification?.title || "Together";
     const body =
       payload.notification?.body || "Your partner is available now.";
