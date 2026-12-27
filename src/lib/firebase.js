@@ -62,13 +62,14 @@ export async function listenForMessages() {
     const title = payload.notification?.title || "Together";
     const body =
       payload.notification?.body || "Your partner is available now.";
+if (Notification.permission === "granted") {
+  const registration = await navigator.serviceWorker.ready;
 
-    if (Notification.permission === "granted") {
-      new Notification(title, {
-        body,
-        icon: `${import.meta.env.BASE_URL}icon.svg`
-      });
-    }
+  await registration.showNotification(title, {
+    body,
+    icon: `${import.meta.env.BASE_URL}icon.svg`
+  });
+}
   });
 }
 
