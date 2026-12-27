@@ -34,10 +34,7 @@ export async function enablePush() {
 
   const messaging = getMessaging(app);
 
-  const registration = await navigator.serviceWorker.register(
-    `${import.meta.env.BASE_URL}firebase-messaging-sw.js`,
-    { scope: import.meta.env.BASE_URL }
-  );
+ const registration = await navigator.serviceWorker.ready;
 
   await navigator.serviceWorker.ready;
 
