@@ -55,10 +55,16 @@ Deno.serve(async (req) => {
           notification: { title: "They're available ❤️", body: "Your partner is available now." },
         } })
       });
-      if (result.ok) sent++;
-      else if (result.status === 404 || result.status === 400) {
-        await service.from("device_tokens").delete().eq("token", device.token);
-      }
+     const responseText = await result.text();
+
+console.log("FCM status:", result.status);
+console.log("FCM response:", responseText);
+
+if (result.ok) {
+  sent++;
+} else if (result.status === 404 || result.status === 400) {
+  await service.from("device_tokens").delete().eq("token", device.token);
+}
     }
     return new Response(JSON.stringify({ sent }), { headers: { ...cors, "Content-Type": "application/json" } });
   } catch (error) {
