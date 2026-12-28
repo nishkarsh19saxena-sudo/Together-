@@ -12,30 +12,54 @@ button{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-co
 .status-card{background:#10172a;border:1px solid #303b58;border-radius:17px;padding:6px 15px;margin:24px 0 20px}.person{display:flex;align-items:center;gap:11px;padding:13px 0}.person+ .person{border-top:1px solid #29334d}.person>div{display:grid;gap:3px;flex:1}.person strong{font-size:14px}.person small{font-size:11px;color:#8793b1}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#34436a;color:#e4eaff;font-weight:700}.avatar.partner{background:#4a2945;color:#ff9fcb}
 .pill{font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;padding:7px 9px;border-radius:30px}.pill.available{background:#143e37;color:#78e0be}.pill.busy{background:#49321d;color:#ffc47d}
 .toggle {
+  --dot-size: 35px;
+  --dot-gap: 14px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
   height: 64px;
+  padding: 0 60px;
+  border: none;
   border-radius: 17px;
-  font: 700 16px Manrope;
-  position: relative;
-  justify-content: center;
-  overflow: hidden;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.toggle.available {
+  background: #17483e;
+  color: #9af0d3;
+}
+
+.toggle.busy {
+  background: #553b22;
+  color: #ffd19b;
 }
 
 .toggle-dot {
   position: absolute;
-  left: 14px;
-  width: 35px;
-  height: 35px;
-  background: #9af0d3;
+  left: var(--dot-gap);
+  width: var(--dot-size);
+  height: var(--dot-size);
   border-radius: 50%;
+  background: #9af0d3;
   box-shadow: 0 2px 8px #0003;
-  transform: translateX(0);
-  transition: transform 0.3s ease, background 0.3s ease;
+
+  transition:
+    left 0.35s ease,
+    background 0.35s ease;
 }
 
 .toggle.busy .toggle-dot {
+  left: calc(100% - var(--dot-size) - var(--dot-gap));
   background: #ffd19b;
-  transform: translateX(calc(100% + 35px));
 }
 .hint{text-align:center;font-size:11px;margin:10px 0 22px}.notification{margin-top:2px}.message{background:#202b45;border-radius:10px;padding:11px 13px;font-size:12px;color:#dce3ff;line-height:1.45}
 footer{margin-top:auto;padding-top:24px;text-align:center;color:#697694;font-size:11px}.auth{margin-top:5vh}
