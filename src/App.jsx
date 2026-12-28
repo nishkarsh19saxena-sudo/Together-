@@ -272,12 +272,7 @@ function signIn(e) {
         <button type="submit" className="primary" disabled={busy}>{busy ? "Please wait…" : authMode==="signup" ? "Create account" : "Sign in"}</button>
       </form>
 
-<button
-  className="secondary"
-  onClick={enterDemoMode}
->
-  Enter Demo Mode
-</button>
+
       <button type="button" className="text-btn" onClick={()=>{ setAuthMode(authMode==="signup"?"signin":"signup"); setMessage(""); }}>{authMode==="signup"?"Already have an account? Sign in":"New here? Create an account"}</button>
       {message && <p className="message" role="status">{message}</p>}
     </section> : <section className="panel">
