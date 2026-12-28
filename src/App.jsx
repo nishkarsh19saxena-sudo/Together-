@@ -147,6 +147,7 @@ function enterDemoMode() {
   setMessage("You're testing Together in Demo Mode.");
 }
 
+
 function signIn(e) {
   e.preventDefault();
 
@@ -156,11 +157,13 @@ function signIn(e) {
       password
     };
 
+    const redirectUrl = `${window.location.origin}${import.meta.env.BASE_URL}`;
+
     const { data, error } = authMode === "signup"
       ? await supabase.auth.signUp({
           ...credentials,
           options: {
-            emailRedirectTo: window.location.origin
+            emailRedirectTo: redirectUrl
           }
         })
       : await supabase.auth.signInWithPassword(credentials);
@@ -170,7 +173,9 @@ function signIn(e) {
     setPassword("");
 
     if (authMode === "signup" && !data.session) {
-      setMessage("Check your email to confirm your account.");
+      setMessage(
+        "Account created successfully! Please check your email and click the confirmation link to activate your account."
+      );
     } else {
       setMessage("Successfully logged in!");
     }
